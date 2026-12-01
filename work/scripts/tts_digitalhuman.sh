@@ -13,3 +13,4 @@ COSY_ROOT=$ROOT/repo/CosyVoice-main MATCHA_ROOT=$ROOT/repo/CosyVoice-main/third_
   --prompt /Users/huweixing/src/digital-human-test-3d03b601e6e8/work/assets/prompt_7s.wav \
   --prompt-text-file "$OUT/prompt_text.txt" \
   --script "$OUT/script.txt" --out "$OUT" --speed "$SPEED"
+# 注意：BlankEN 必须位于模型目录内（cosyvoice.py:200 os.path.join(model_dir,'CosyVoice-BlankEN')）
