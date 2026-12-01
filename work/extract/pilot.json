@@ -13,5 +13,20 @@
   "asr_han": 875,
   "len_ratio": 0.024,
   "bigram_recall": 0.281
+ },
+ {
+  "id": "ALAd5TpXi2",
+  "share_url": "https://weixin.qq.com/sph/ALAd5TpXi2",
+  "author": "科技速递Daily",
+  "createtime": 1787810656,
+  "duration": 7,
+  "file_size": 2442281,
+  "description": "当MoE架构遇上智能卸载，昂贵的显存不再是绝对门槛。普通人用普通配置就能拥有曾经只有大厂才能负担的推理能力，这才是真正的技术平权。\n#本地大模型 #Qwen3.8 #RTX4090#显存优化#AI平权",
+  "status": "ok",
+  "transcript": "\n",
+  "desc_han": 69,
+  "asr_han": 0,
+  "len_ratio": null,
+  "bigram_recall": 0.0
  }
 ]
