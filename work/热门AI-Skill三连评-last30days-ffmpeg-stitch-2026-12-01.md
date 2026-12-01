@@ -64,7 +64,7 @@
 
 ## 四、逐个结论
 
-### 1. ffmpeg-skill —— 值得装，Mac + PC 都装（本次三个里唯一的「直接装」）
+### 1. ffmpeg-skill —— 值得装，Mac + PC 都装（本次三个里唯一的「直接装」）。**已于 2026-12-01 应用户要求实装到 PC 四个宿主目录（见下节安装记录）**
 - 增量逻辑：本机管线大量裸调 ffmpeg；42 个带 probe→edit→verify 的类型化工具把「剪坏了但命令返回 0」这类静默失败挡住，agent 驱动的单点剪辑（裁切/字幕/响度/批量转码）直接受益；与 PC 已装 auto-editor 互补（auto-editor=自动粗剪，ffmpeg-skill=精细修整），与剪辑谱执行器不冲突（执行器参数已固化，不必迁）
 - PC 就绪度最高：ffmpeg 9.1 在测试矩阵内、Python 3.12 达标、宿主齐
 - 安装：PC `npx ffmpeg-skill`（默认进 Claude Code）或 `--codex`（进 .agents\skills）；Mac 建议同命令。注意 Mac 默认 python3 是 3.10（4.38 可用；5.0 起 `python3.13` 指定）
@@ -82,6 +82,21 @@
 - 价值链断点：16 个 skill 是指令层，画 UI 必须配 Stitch MCP 云服务（Google 账号+API key+月度生成配额，付费层已预告）；「直接帮你画 UI」= 调谷歌云，不是本地能力，配额与定价不受自己控制
 - 与存量重叠：Mac `frontend-design` 已覆盖「生成高质量前端 UI」主场景且无外部依赖；用户工作流以视频/封面/知识库为主，UI 原型低频
 - 何时再装：真要做 Stitch 风格 UI 原型时，注册 key + 配 MCP 约半小时，届时再装不迟
+
+## 四·补、ffmpeg-skill PC 实装记录（2026-12-01 14:55，用户指令「把1安装到pc机上」）
+
+PC 上四个宿主各读各的技能目录（同为 Agent Skills 开放标准的 SKILL.md 格式，装哪份哪个宿主生效，互不冲突）。官方安装器 `npx ffmpeg-skill@4.38.0` 每目录一次运行完成，四份均已落位并在 PC 真跑验证：
+
+| 宿主 | 安装目录（实测落位） | 说明 |
+|---|---|---|
+| Claude Code 2.1.39 | `C:\Users\Administrator\.claude\skills\ffmpeg-skill\` | 安装器默认目标 |
+| codex ＋ DSH（deepseek harness superagent profile） | `C:\Users\Administrator\.agents\skills\ffmpeg-skill\` | 安装器 `--codex` 目标；DSH 两侧机器均默认读用户级 `~/.agents/skills`（本会话技能目录即实证），与 codex 同目录一份两用 |
+| zcode | `C:\Users\Administrator\.zcode\skills\ffmpeg-skill\` | 安装器 `--dir` 指到 zcode 技能父目录（`zcode skills list` 实证读 `~/.zcode/skills/<name>/SKILL.md`，PC 该目录已有 15 个视频向技能） |
+| workbuddy | `C:\Users\Administrator\.workbuddy\skills\ffmpeg-skill\` | 同 `--dir` 方式（workbuddy 技能格式同为 SKILL.md，PC 该目录已有 talking-head-video/video-post） |
+
+**PC 冒烟（与 Mac 同一用例）**：ffmpeg 9.1 (gyan.dev) 生成 3s 测试片 → `python …\cut.py --start 1 --end 2` → 输出 1.083s 无损剪切，probe→edit→verify 自校验输出完整（`wrote … (1.083s, expected ~1.000s, lossless stream copy, packet precision)`），自动解析到 WinGet 的 ffmpeg.exe。测试文件已清理。
+
+**升级方式**：拷贝式安装不会自动更新——重跑对应 `npx ffmpeg-skill …` 命令即刷新该目录（卸载 `--uninstall`）。版本：4.38.0。
 
 ## 五、边界与未验证项（诚实清单）
 
