@@ -279,6 +279,13 @@
 - 🔧 与本机结合的最短路径：`videos.json` 筛 A/B 层 → 本地 `claude`/`codex` 生成带 GSAP timeline 的 HTML → `hyperframes render` 出片 → 需要口播就进剪辑谱/ffmpeg 拼接。
 - 📌 若要商用：逐条确认原作者授权；Skillry 的 remake 与预览图不在 MIT 范围内。
 
+### 8.1 决策记录（2026-12-02）
+
+- 用户在本工单线程回复「接受建议」（前一条「接受联系」为同义误写），采纳本节路线：**把仓库当灵感/素材库用，优先 A 层 211 条与 B 层 285 条**。
+- 执行口径：本机渲染先走 **HyperFrames**（已实测 Canvas 2D / Three.js）；**Remotion 仅有 skill 文档、本机未安装未验证**，不能按「本机都有」处理；若要优先 Remotion，需先完成安装与一次端到端验证。
+- 安全口径：使用前按第六节清洗 prompt（`t.co` 短链、API key/预算、改 agent 配置），在临时目录/沙箱运行。
+- 商用口径：按第五节逐条确认原作者授权；MIT 不覆盖第三方 prompt 与 preview。
+
 ---
 
 ## 附录 A：核实命令（可复跑）
