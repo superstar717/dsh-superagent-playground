@@ -48,7 +48,7 @@
 | HF / ModelScope 搜索「VidFace」 | 未发现 VidFace 权重（HF 直连被限流，按「未发现」而非「没有」） |
 | 百度网盘分享页 | 需提取码/登录，拿不到文件列表；页面无文件清单、无校验和、无 license |
 
-**因此「查仓库/权重」的答案是：VidFace 本身没有可审计的公开仓库或权重；公开的只是营销视频和网盘包。** 同名 GitHub 项目 `yuangan/VidFace` 是 2021 年 arXiv 2105.14954 的官方实现（视频人脸幻构，输入多张低分辨率快照、输出高分辨率人脸），与本次换脸产品不是一回事；`VividFace`（NeurIPS 2025，视频换脸）和 `VFace`（WACV 2026）也是不同项目，不要混淆。
+**因此「查仓库/权重」的答案是：未发现 VidFace 本身可审计的公开仓库或权重；公开的只是营销视频和网盘包。** 同名 GitHub 项目 `yuangan/VidFace` 是 2021 年 arXiv 2105.14954 的官方实现（视频人脸幻构，输入多张低分辨率快照、输出高分辨率人脸），与本次换脸产品不是一回事；`VividFace`（NeurIPS 2025，视频换脸）和 `VFace`（WACV 2026）也是不同项目，不要混淆。
 
 ## 3. 技术底座：高度疑似开源 BFS Head V5 + Qwen-Image-Edit 2511
 
@@ -56,7 +56,7 @@
 
 ### 3.1 证据链
 
-1. **版本号与时间线吻合**：BFS 社区的 v5.0 整合包在 2026-11-08 更新（jian27 文章），对应 `bfs_head_v5_2511_original.safetensors`（Qwen-Image-Edit 2511 的 V5 换头 LoRA）；VidFace 5.0 的首个宣传片在 2026-11-11 上线，同样叫「V5」。
+1. **版本号与时间线吻合**：第三方 BFS v5 整合包文章在 2026-11-08 更新（jian27），对应 `bfs_head_v5_2511_original.safetensors`（Qwen-Image-Edit 2511 的 V5 换头 LoRA）；B站可见的 VidFace 5.0 首个宣传片在 2026-11-11 上线，同样叫「V5」。
 2. **双工作流吻合**：BFS 同时提供 Head（换头）与 Face（换脸）两族 LoRA；VidFace 也正好是「换头 5.0 / 换脸 5.0」两套工作流，且各带低显存版。
 3. **行为描述吻合**：BFS Head V5 的官方 prompt 是：
    > `head_swap: start with Picture 1 as the base image, keeping its lighting, environment, and background. remove the head from Picture 1 completely and replace it with the head from Picture 2, strictly preserving the hair, eye color, and nose structure of Picture 2. copy the eye direction, head rotation, and micro-expressions from Picture 1.`
@@ -139,7 +139,7 @@ VidFace 的视频、简介、网盘页都没有署名 BFS/Qwen，也没有给模
 ## 6. 风险与合规
 
 - **闭源包安全**：百度网盘分发、无签名/校验和/license、多个营销号共用链接；建议只在隔离机/虚拟机 + 杀毒 + 网络监控下试，不要装在生产 PC。
-- **基座许可**：BFS LoRA 是 MIT；`Qwen-Image-2.1` 是 `qwen-research`（非商用）；`Qwen-Image-Edit-2511` 是 **Apache-2.0**（2026-12-03 经模型卡核实）。如果 VidFace 用的是 2511 + BFS V5，底座许可相对干净（Apache-2.0 + MIT）；但 **未发现 VidFace 包自己的 license**，商业分发/使用仍需自行核对，且不能把开源基座的许可当成闭源包的授权。
+- **基座许可**：BFS LoRA 是 MIT；`Qwen-Image-2.1` 是 `qwen-research`（研究许可；BFS 镜像页注明 non-commercial）；`Qwen-Image-Edit-2511` 是 **Apache-2.0**（2026-12-03 经模型卡核实）。如果 VidFace 用的是 2511 + BFS V5，底座许可相对干净（Apache-2.0 + MIT）；但 **未发现 VidFace 包自己的 license**，商业分发/使用仍需自行核对，且不能把开源基座的许可当成闭源包的授权。
 - **肖像权/深度合成**：中国《互联网信息服务深度合成管理规定》要求显著标识；未经同意不得使用他人人脸。视频里的「仅供 AI 学习交流」免责声明不能替代授权。
 - **素材风险**：演示含影视片段、名人脸、动漫角色；商用风险高。
 
