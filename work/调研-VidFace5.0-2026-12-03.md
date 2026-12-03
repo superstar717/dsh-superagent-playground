@@ -79,6 +79,19 @@ VidFace 的「模型能力」并不是它自己训练的：核心是 **MIT 许�
 
 VidFace 的视频、简介、网盘页都没有署名 BFS/Qwen，也没有给模型清单；以上是「同代版本 + 同双工作流 + 同 prompt 行为 + 同 8G 口径」的推断。要 100% 确认，需要拿到包内的 `models/loras` 文件名或工作流 JSON（本轮没有安装闭源包）。
 
+### 3.4 那 BFS + Qwen 2511 能直接做视频吗？
+
+**不能「直接」——它是图像换头工作流，不是视频模型。** BFS 官方仓库只有 10 个图像工作流（`Head Swap 2511 - V5 Simple Workflow.json` 等），没有视频工作流；Qwen-Image-Edit 2511 也是图像编辑模型。要做视频，必须自己加一条管线：
+
+1. **拆帧**：ComfyUI 的 VHS `Load Video (Upload)` 读视频，按 `select_every_nth` 抽帧或逐帧；
+2. **逐帧/批处理换头**：每帧走 BFS Head V5 + Qwen-Image-Edit 2511；
+3. **时序稳定**：固定参考图/种子、人脸跟踪或遮罩、批处理；必要时加去闪烁/插帧，否则容易闪、身份漂移；
+4. **重新封装**：VHS `Video Combine` 或 ffmpeg 合回音轨/字幕。
+
+VidFace 5.0 很可能就是这条管线的整合包。社区里 `mothercats777/BFS-Best-Face-Swap-Video` 只是一个 440 字节的 stub（调用一个不存在的 HF 端点），不是可用实现；`manat0912/BHS-Ultimate-HeadSwap-FaceSwap` 的「视频换脸」用的是 VisoMaster，BFS 只负责图像换头。BFS 另有一组 **experimental LTX-2 视频 LoRA**（`bfs_head_swap_v1_ltx2_*`），但标注 experimental，且不是 Qwen 2511 路线。
+
+所以：**技术上可以做出视频换头/换脸，但要工程化，不是「模型原生支持」；不想自己搭就用 VidFace 这类整合包，或先做 5 秒测试片验证闪烁/相似度再决定。**
+
 ## 4. 「8G / 10 倍 / 2K」说法核验
 
 ### 4.1 8G 显存：半真半假
