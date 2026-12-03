@@ -198,6 +198,6 @@ curl -sL 'https://hf-mirror.com/Alissonerdx/BFS-Best-Face-Swap/raw/main/docs/qwe
 - Qwen-Image-2.1 模型卡（qwen-research 非商用）：<https://huggingface.co/Qwen/Qwen-Image-2.1>
 - 本地 H3 基线：`work/12G显存PC做口播视频-可行性与分工-2026-11-21.md`；本机 12G 3060 实测（960×544、8+3 步、约 7 分钟/段）。
 
-## 附：给飞书的一句话（可直接发）
+## 附：一句话结论（可直接转发）
 
 > VidFace 5.0 不是开源模型，是网盘分发的闭源 ComfyUI 整合包（没仓库/权重/license），做的是已有视频换头换脸，不能替代 H3 数字人；「8G」只是低分辨率短片段的门槛，「10 倍提速/2K」无测试数据；底座大概率是开源 BFS V5 + Qwen-Image-Edit 2511，能自建就不必装闭源包。
