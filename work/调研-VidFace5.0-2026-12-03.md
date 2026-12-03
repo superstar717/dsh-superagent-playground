@@ -21,7 +21,7 @@
   - `VidFace一键换头5.0（低显存）.json`
   - `VidFace一键换脸5.0.json`
   - `VidFace一键换脸5.0（低显存）.json`
-- 节点区可见 `Load Video (Upload)`、`meta_batch`、`vae`、`frame_load_cap`、`skip_first_frames`、`select_every_nth` 等 **VideoHelperSuite（VHS）视频加载参数**；口播也明确说「解压后直接运行，一键启动」「从左侧菜单打开工作流」。
+- 节点区可见 `Load Video (Upload)`、`frame_load_cap`、`skip_first_frames`、`select_every_nth` 等 **VideoHelperSuite（VHS）视频加载参数**（另有 `meta_batch`、`vae` 节点）；口播也明确说「解压后直接运行，一键启动」「从左侧菜单打开工作流」。
 - 结论：这是 **Windows + NVIDIA + ComfyUI 的「模型 + 工作流 + 启动器」打包**，不是独立训练的新模型；Mac 不能直接用。
 
 ### 1.2 视频里的能力演示
