@@ -1,10 +1,10 @@
 # VidFace 5.0 调研：是闭源整合包，不是新模型
 
 > 日期：2026-12-03（Asia/Shanghai）
-> 工单：`ad0de13597da7bb653806d68347cc26f`（飞书来源，原消息「全方位实测！VidFace5.0一键换头换脸……调研一下这个模型」）
+> 背景：用户分享了一条 VidFace 5.0 宣传片，要求调研这个「模型」；原消息标题含「面部锁定、表情同步、10 倍提速、8G 显存流畅跑」。
 > 主要来源视频：B站 `BV1wzkzzMEVB`（3:26，2026-12-03 12:33 发布，UP「西瓜AI达人」）
 > 同款 5.0 宣传片：B站 `BV17sWT6kEN3`（2026-11-11 发布，UP「facefusion最新」，6890 播放）
-> 说明：飞书原消息的标题与 B 站 5.0 宣传片的核心措辞一致（面部锁定/表情同步/10 倍提速/8G），按同款内容核对；不排除原消息是视频号转载版。
+> 说明：用户消息的标题与 B 站 5.0 宣传片的核心措辞一致（面部锁定/表情同步/10 倍提速/8G），按同款内容核对；不排除用户看到的是视频号转载版。
 
 ## 0. 一句话结论
 
@@ -196,7 +196,7 @@ curl -sL 'https://hf-mirror.com/Alissonerdx/BFS-Best-Face-Swap/raw/main/docs/qwe
 - BFS v5 整合包文章（8G/11 秒口径）：<https://www.jian27.com/html/1327.html>
 - BFS 入门（Qwen/Flux 基座、8G 建议）：<https://adg.csdn.net/6a311a58662f9a54cb7fd7df.html>
 - Qwen-Image-2.1 模型卡（qwen-research 非商用）：<https://huggingface.co/Qwen/Qwen-Image-2.1>
-- 本地 H3 基线：`~/.dsh/AGENTS.md` 第二十七节；`work/12G显存PC做口播视频-可行性与分工-2026-11-21.md`
+- 本地 H3 基线：`work/12G显存PC做口播视频-可行性与分工-2026-11-21.md`；本机 12G 3060 实测（960×544、8+3 步、约 7 分钟/段）。
 
 ## 附：给飞书的一句话（可直接发）
 
