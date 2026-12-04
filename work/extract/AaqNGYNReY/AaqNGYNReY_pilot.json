@@ -1,0 +1,22 @@
+{
+ "id": "AaqNGYNReY",
+ "share_url": "https://weixin.qq.com/sph/AaqNGYNReY",
+ "author": "卡门KK叨叨叨",
+ "video_title": "AI时代普通人最值得投资的四种能力",
+ "createtime": 1796358733,
+ "publish_local": "2026-12-04 12:32",
+ "duration_sec": 243,
+ "like": 32,
+ "comment": 9,
+ "fav": 27,
+ "forward": 16,
+ "file_size_original": 151731160,
+ "description": "AI更新得越来越快，我们真的需要追上每一个新模型、学会每一种新工具吗？\n最近在用AI做内容、开发小工具的过程中，我越来越觉得，比追赶工具更值得长期投资的，是我们自身的能力。\n独立思考、持续实践、审美判断，以及常常被忽略的身体健康。\nAI应该帮助我们更好地工作和生活，而不是让我们变得更加焦虑。\n#AI时代 #人工智能 #AI工具 #个人成长 #独立思考\n你认为AI时代最重要的能力是什么？欢迎聊聊你的看法。",
+ "extraction": {
+  "date": "2026-12-04",
+  "method": "TikHub wechat_channels v2 detail+user_videos 元数据；视频正片不可得（CDN 授权只给 7.4MB 不可解密转码档，decode_key 同源校验仍 ftyp 不匹配，XOR 已知明文恢复零候选）",
+  "transcript_source": "progressPreview sprites（2 张 10x10 雪碧图、122 有效帧、全片 1.992s/帧）读图转写烧录字幕",
+  "timing_accuracy": "±2s（帧间隔 1.992s）",
+  "asr": "无音频轨，未跑 SenseVoice"
+ }
+}
