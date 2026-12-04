@@ -34,13 +34,24 @@
    - 二维码：**inline image 消息** `om_x100b7e119f3cb8a8cfe4e93691556c8`（position 2）——用 `lark-cli im +messages-reply --image`（本机路径需 copy 到 cwd 用相对路径，绝对路径被拒）；比 lark-send-file 文件附件可扫性更好；发送后 mget 回读确认两条均未删 ✅
 3. 待用户扫码回复「已确认」后：`douyin-open-cli auth login --complete` 串行核验（不并发轮询；pending 则按 retry_after 重试；过期则 `--begin --force` 重发新码）
 
-## 五、进展补记
+## 五、Windows PC 远程安装（2026-12-04 17:40 用户指令「win系统安装一下」）
+
+- 目标机：PC-20230915XMXX（Win10 Pro，AMD64，Tailscale SSH 免密）；共享记忆无冲突登记
+- 流程：本地写 `install_douyin_win.ps1`（强制 TLS1.2 + Invoke-WebRequest 下载 + 记录 SHA256 + 跑安装器 + 验证）→ scp 推送 → ssh `powershell -ExecutionPolicy Bypass -File` 执行（E194/E202 纪律：.ps1 文件而非 stdin）
+- 结果：**douyin-open-cli 1.0.6（windows/amd64）** 装至 `C:\Users\Administrator\AppData\Local\douyin-open-cli\bin\`，Skill 至 `C:\Users\Administrator\.agents\skills\douyin-open-cli`，已加用户 PATH；`--version`=1.0.6、`auth status`=credentials_missing（预期）
+- install.ps1 SHA256：`5A9C8A17…6F620D`（17497 字节，douyin-setup\install-log.txt 留档）
+- Windows 登录：PC 端 `auth login --begin` → QR 在 `F:\Temp\douyin-login-763185893.png`（TEMP 在 F 盘）→ scp 拉回 Mac → 17:44 发回飞书（post om_x100b7e1cf40204b8ce18355fafc987b + image om_x100b7e1cf2ea4c84ce3d7d04885b85a，17:54 前有效，mget 确认送达）
+- 版本对齐：Windows 拉 到 1.0.6 时 Mac 还是 1.0.3（同日版本接口已更新）→ Mac 侧 `self update` 升至 1.0.6（updated:true，Skill 同步刷新）
+- 完成后 PC 端完整链可用命令（新终端 PATH 已生效）：`douyin-open-cli auth status` / `video list` 等
+
+## 六、进展补记（Mac 线）
 
 - 14:35 首张码过期未扫。17:15 用户问「win系统不支持是吧」→ 已答：官方指南明确支持 Windows（PowerShell 跑 install.ps1，免管理员权限/Node；唯一差别是 Windows 暂不支持 self update 自动升级，更新需重跑 `install.ps1 -Force`），并主动提出可远程装到其 12G PC。
-- 17:16 `auth login --begin --force` 重发新码（/var/folders/.../douyin-login-1088740434.png，17:26 前有效），已随答复发回线程（post om_x100b7e1c018d98a8ce5a26b35d3495e + image om_x100b7e1c01a734b4cf1c4b3a4da8bee，mget 确认送达）。
-- 投递工具坑：`+messages-reply --image` 的「uploading image:」进度行走 stdout，与 JSON 返回混在一起会破坏管道解析——先落文件再 grep message_id 判成功。
+- 17:16 `auth login --begin --force` 重发新码（17:26 前有效），已随答复发回线程；17:26 后再次过期未扫（用户转去 Windows 安装线）。
+- 投递工具坑：`+messages-reply --image` 的「uploading image:」进度行走 stdout，与 JSON 返回混在一起会破坏管道解析——先落文件再 grep message_id 判成功；Windows 的 TEMP 在 F 盘，scp 路径注意盘符。
 
-## 六、剩余步骤
+## 七、剩余步骤
 
-- [ ] 用户扫码 + 回复「已确认」→ `auth login --complete` → `auth status` 验证 `logged_in:true`
-- [ ] 二维码过期未扫则再次 `--begin --force` 重发新码
+- [ ] 用户扫 **Windows 码** + 回复「已确认」→ PC 端 `auth login --complete` → `auth status` 验证 `logged_in:true`
+- [ ] Windows 码过期则 PC 端重跑 `login_begin_win.ps1`（--begin 复用/重发）拉新码
+- [ ] Mac 线登录仍未完成：用户回头要 Mac 登录时，用 1.0.6 重新 `--begin` 发新码（旧 pending 已过期）
