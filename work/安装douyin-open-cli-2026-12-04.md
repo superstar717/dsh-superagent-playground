@@ -1,0 +1,40 @@
+# 安装 douyin-open-cli 与 Skill（工单 9cceae701543）— 2026-12-04
+
+需求（飞书原文）：官方安装指南在 https://lf-aihub.douyin.com/obj/devportal/douyin-open-cli/douyin-open-cli-installation-guide.md ，按指南装好 CLI 和 Skill，再给一张登录二维码。路由注记：装在本机 Mac（macOS Intel）；二维码发回本会话。
+
+## 一、指南地址核查（关键坑）
+
+| 项 | 结果 |
+|---|---|
+| 用户消息里的域 `lf-aihub.douyin.com` | **权威 DNS NXDOMAIN**（AliDNS 223.5.5.5 与 DoH 均 Status=3；`douyin.com`、`aihub.douyin.com` 均正常解析）→ 用户消息里的域被转述时丢了 `pic` |
+| 正确域 `lf-aihub.douyinpic.com` | 多个公开来源（科技媒体报道、掘金实测文）一致指向 `https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/...`，实测 HTTP 200 |
+| 指南正文 | `{base}/douyin-open-cli-installation-guide.md`（7869 字节，2026-12-04 抓取）；macOS/Linux 一键脚本 `install.sh`（16KB），版本接口 `https://open.douyin.com/api/douyin/v1/cli/version/` |
+
+教训：**转述/转发消息里的 URL 域名要核权威 DNS 再下"链路断了"结论**；本例 NXDOMAIN 不是网络问题，是域名本身不存在（少 `pic`），公开来源交叉比对即定位。
+
+## 二、install.sh 审查（执行前）
+
+- 流程：查最新版本 → 下载版本化包 `douyin-open-cli-<ver>-darwin-amd64.tar.gz` + `SHA256SUMS-<ver>` → sha256 校验 → 事务安装（staging + 失败回滚，`trap 'rm -rf'`）
+- 无 sudo/eval/可疑外联；仅访问 `lf-aihub.douyinpic.com` 与 `open.douyin.com`，全部 HTTPS（`--proto '=https'` 强制）
+- 目标冲突保护：Skill 目录已存在且非 installer-managed 时拒绝覆盖（`.douyin-open-cli-managed` 标记）
+
+## 三、实际安装与验证（2026-12-04 14:24 实测）
+
+- 环境：macOS 13.7.8，x86_64（Intel）
+- 安装：`sh install.sh` → `douyin-open-cli-1.0.3-darwin-amd64`
+- CLI：`~/.local/bin/douyin-open-cli`，`--version` = 1.0.3 ✅
+- Skill：`~/.agents/skills/douyin-open-cli/`（SKILL.md + references/{auth,avatar,cli,comment,history,search,user,video}）✅，装后即出现在 DSH 会话技能目录
+- `auth status`：`logged_in:false / credentials_missing`（全新安装预期状态，要求 22 个默认 scope）
+
+## 四、登录二维码投递（官方 Skill 非阻塞流程）
+
+1. `douyin-open-cli auth login --begin` → pending，`qr_image_path`=/var/folders/.../douyin-login-1940327732.png（512×512 PNG），`expires_at` 14:35（约 10 分钟有效），`retry_after_seconds:0`
+2. 按 auth.md 要求先发提示文案（含 CLI 使用说明链接与「已确认」回复约定），紧接着发二维码图片：
+   - 文案：post 消息 `om_x100b7e119f48044ccfcc41ae22e0118`（thread position 1）
+   - 二维码：**inline image 消息** `om_x100b7e119f3cb8a8cfe4e93691556c8`（position 2）——用 `lark-cli im +messages-reply --image`（本机路径需 copy 到 cwd 用相对路径，绝对路径被拒）；比 lark-send-file 文件附件可扫性更好；发送后 mget 回读确认两条均未删 ✅
+3. 待用户扫码回复「已确认」后：`douyin-open-cli auth login --complete` 串行核验（不并发轮询；pending 则按 retry_after 重试；过期则 `--begin --force` 重发新码）
+
+## 五、剩余步骤
+
+- [ ] 用户扫码 + 回复「已确认」→ `auth login --complete` → `auth status` 验证 `logged_in:true`
+- [ ] 二维码过期未扫则重新发码（`--begin --force`），旧码作废
