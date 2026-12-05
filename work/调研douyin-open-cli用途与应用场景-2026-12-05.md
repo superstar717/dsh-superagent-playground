@@ -97,6 +97,8 @@ A 档共 3 个 scope、零写操作、无风控压力，登录当天即可全跑
 
 另有内建 `help [命令路径]` 逐层看帮助，不算业务子命令。8 个命令组合出的可落地场景见第五节 A 档；超出这 8 个的能力（投稿/评论/搜索/历史/分身）当前版本均已撤下，见 B 档。
 
+**别人账号的文案能否提取（2026-12-05 追问核查）**：`video text` 底层接口为 `POST /dy_open_api/v1/search/video/high_quality_text/`（官方 Skill 生成参数注明），只收一个 `item_id`，文档未写「仅限自己作品」（对比 `video list` 明确标注「查询自己的作品」）；且文档提示「视频搜索结果已包含 high_quality_text 时直接用」——即该端点是（已撤下的）搜索的配套取文案接口，设计上对查询到的任意作品开放。上线初版媒体实测「搜同行爆款、扒文案」正是此链路（search 找别人的视频 → text 取文案）。**当前限制**：1.0.12 已撤 search，官方通道内无获取他人视频 ID 的入口，ID 需从分享链接等外部来源取得；他人视频是否仍被服务端受理属未验证项（文档载明作品不可用时返回 `item_id not available`），登录后拿一条他人视频 ID 实测一次即可确认。兜底：本机 dysub 管线（下载公开视频 → SenseVoice 转写）不依赖官方接口，随时可提取他人公开视频文案。
+
 ## 八、来源清单
 
 - 官方安装指南（本机抓取 7869 字节，2026-12-05 复核）：`https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md`
