@@ -82,6 +82,21 @@ A 档共 3 个 scope、零写操作、无风控压力，登录当天即可全跑
 3. **同时挂 B 档回归监视**：`self update --check` + 命令面 diff，投稿/评论/搜索/分身任一恢复即接入对应管线（投稿 ↔ 剪辑谱成片、评论 ↔ 账号运营、分身 ↔ DSH agent 技术栈）。
 4. Windows PC 登录后可跑同一链路作双机备份（注意 Windows 需手动重跑 install.ps1 升级）。
 
+## 附录：1.0.12 全部子命令速查（2026-12-05 逐个 `--help` 核对，答复飞书追问用）
+
+| 命令 | 干什么 | 关键参数/输出 |
+|---|---|---|
+| `auth login` | 抖音 App 扫码登录；发二维码并完成授权 | `--begin` 非阻塞发起（返回二维码 PNG 路径，约 10 分钟有效）/ `--complete` 扫码后核验完成 / `--force` 重新授权；登录态 1 天有效，一次申请全部默认 scope（现版本=3 个） |
+| `auth status` | 查登录状态：是否登录、有效期、是否需要重新授权、缺失 scope 清单 | 无 |
+| `auth logout` | 退出并删除本地登录态 | 无 |
+| `video list` | 查询**自己**已发布的作品列表：标题/作品 ID/发布时间/互动数据等 | `--count` 1–30（默认 20）、`--min-time/--max-time` 时间窗毫秒、`--type` 媒体类型过滤；翻页靠传完整 OpenAPI 参数（`--data`），不自动补齐 |
+| `video text` | 取指定作品的文案/文稿文本（官方文本，比 ASR 准且零算力） | `--video-id`（正整数，作品 ID 从 `video list` 拿）；仅自己的作品——现版本无公开/他人作品查询入口 |
+| `video parse` | 同 `video text`（同接口别名） | 同上 |
+| `user favorites` | 查询**自己**收藏过的作品列表 | `--count`（默认 20）、`--min-time/--max-time` 时间窗 |
+| `self update` | 检查并升级 CLI 与配套 Skill（官方版本接口每 24h 也会自动检测） | `--check` 只查不装；Windows 无此命令，需重跑 install.ps1 |
+
+另有内建 `help [命令路径]` 逐层看帮助，不算业务子命令。8 个命令组合出的可落地场景见第五节 A 档；超出这 8 个的能力（投稿/评论/搜索/历史/分身）当前版本均已撤下，见 B 档。
+
 ## 八、来源清单
 
 - 官方安装指南（本机抓取 7869 字节，2026-12-05 复核）：`https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md`
