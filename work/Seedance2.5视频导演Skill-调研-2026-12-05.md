@@ -59,7 +59,7 @@
 
 ## 5. 真实性风险与保留意见
 
-1. **skill 矩阵作者**：liyue-aigc 组织同构「导演 Skill」共 9 个在库：female-portrait-director 1818★、female-outfit-director 902★、本仓库 895★、xianxia-visual-director 600★、xianxia-cinematic-video-director 284★、seedance-2-5-fight-director 151★、outfit-director 84★ 等。是熟练的批量 Skill 生产者，内容有真实工程，但「单仓库 star ≈ 社区公认度」的推断在这里不成立。
+1. **skill 矩阵作者**：liyue-aigc 组织名字带 director 的仓库共 7 个（含本仓库）：female-portrait-director 1818★、female-outfit-director 902★、本仓库 895★、xianxia-visual-director 600★、xianxia-cinematic-video-director 284★、seedance-2-5-fight-director 151★、outfit-director 84★；另有 moodreel（风格→reel 工具）等视频类仓库。是熟练的批量 Skill 生产者，内容有真实工程，但「单仓库 star ≈ 社区公认度」的推断在这里不成立。
 2. **star 与投入比例反常**：3 commits（8/18、8/18、8/26）一周窗口对 895★；同体量参考 dexhunter/seedance2-skill（4,627★，2026-09-19 前持续维护）。未做 star 历史取证，不下「刷 star」结论，只记「参考价值有限」。
 3. **3.5 个月未更新**：2.5 平台界面已变（1080p 档），快照老化中，无证据表明作者会跟进。
 4. **无公开成片**：纯提示词技能本身不产成片，测试集也自述不调生成服务——与 Emily 包「0 条已渲染示例」不同，本仓库根本不做效果声明，这点反而诚实。
