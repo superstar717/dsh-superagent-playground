@@ -219,3 +219,7 @@ bundle 内提取 **476 条**路径字符串（`recon/api-paths.txt`），前缀�
 | `recon/chunk-common.ba09bba2.js` | 1,627,490 B | `f5e79e5614258023124b4fdc89dc751f8298bbf776cb5c24541c2639f59ce7d1` |
 | `recon/chunk-vendors.9d78b464.js` | 2,374,247 B | （本地文件，未单独指纹） |
 | `recon/index.html` | 40,536 B | （nginx ETag `"6b113ee4-9e58"`，Last-Modified 2026-12-03） |
+
+## 14. 补充文档
+
+- **功能拆解**（网站功能面：AI 生成与改款/服装线/灵感素材库/积分商业化/角色权限）：见同目录《功能拆解-ai.valimart.net-2026-12-13.md》。
