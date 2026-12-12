@@ -223,3 +223,41 @@ bundle 内提取 **476 条**路径字符串（`recon/api-paths.txt`），前缀�
 ## 14. 补充文档
 
 - **功能拆解**（网站功能面：AI 生成与改款/服装线/灵感素材库/积分商业化/角色权限）：见同目录《功能拆解-ai.valimart.net-2026-12-13.md》。
+
+## 15. 底层生成模型栈逆向（应用户追问"用的哪些模型"）
+
+结论：**可以逆向出大部分**。生成底座是 **Stable Diffusion 系（SDXL）自部署 + 自微调 checkpoint + 风格 LoRA**，另混用 Flux、Midjourney 通道与 Google Gemini 图像理解。推理后端具体形态（自建 GPU/第三方 API）不在前端暴露面内。
+
+### 15.1 决定性证据：公开配置接口（匿名可读）
+
+`GET /api/ai_image/config/base_config?site=1`（`recon/base_config.json`）返回的字段命名就是 SD/ComfyUI 参数面：
+
+| 字段 | 值/含义 | 指向 |
+|---|---|---|
+| `steps` | 20（采样步数） | SD 系 |
+| `n_iter` | 1（迭代批数） | SD 系（A1111/ComfyUI 命名） |
+| `cfg_scale` | 高级配置 7–12，步长 0.5，"文本强度" | SD 系 CFG |
+| `denoising_strength` | 2（重绘幅度） | img2img 管线 |
+| `fusion_step` | 5（款式融合采样步数） | 自建融合管线 |
+| `style_add[].field` | `lora_model` | **LoRA 加载槽位** |
+| `base_model[]` | 五个枚举：现实效果 / 精细化写实 / 2D风格 / CG虚拟写实 / 拖鞋模型 | **自微调 checkpoint 家族**（对外只给展示名+封面图，不给权重文件名） |
+| `prefix/suffix` | 默认提示词模板 `(((shoes))),best quality,8K high detail,high resolution` | SD 时代经典提示词工程 |
+| `free_creation_style[]` | 风格前/后缀模板，如 `cinematic film still,…shallow depth of field…bokeh` | SD 提示词模板库 |
+| `senior_config` | 高级面板（cfg_scale/张数 2/4/8 等） | 用户可调参数面 |
+| 端点 | `/ai_image/config/base_config_sdxlbase` | **SDXL base** 管线开关 |
+
+### 15.2 bundle 代码中的多模型混用证据
+
+| 痕迹 | 位置 | 含义 |
+|---|---|---|
+| `customized_amplitude_flux` | 灵感改款/风格链路参数（chunk-common @255257/@1190555） | **Flux** 系模型参与改款（幅度参数） |
+| `is_mj:!0` + `/ai_image/config/change_style_mj` | 改款风格化分支 | **Midjourney** 通道（外部 API 代理形态） |
+| `style_lora_config` + `POST /ai_image/main/training_style_model` | 风格改款 | **自训练风格 LoRA**（官网"自研垂直大模型"的实现路径≈底座+品类微调+风格 LoRA，非从零预训练） |
+| `GET /ai_image/main/gemini_image_describe` | 图→关键词自动提示词链路（返回 `data.keyword[]`） | **Google Gemini** 用于图像理解，非生成 |
+| 场景枚举 `text2img_ai_draw / shoes_extension_ai_draw / inspired_img2img`；端点 `/txt2img_sketch_color_batch`、`/img_to_img_batch`、`/style_fusion_batch`（"scripts_img2img"） | compute_score 与生成调用 | txt2img/img2img 批量管线，SD 术语体系 |
+
+### 15.3 边界（逆向不出的部分）
+
+- 实际推理后端形态（自建 GPU 集群 / ComfyUI 编排 / 三方代理 API）与各 checkpoint 的具体文件名、版本、权重——只在服务端；前端仅有展示枚举与封面图。
+- Midjourney 通道的账号池/代理方式、Gemini 的调用配额不可见。
+- 判定方法均为公开面只读取证（配置接口+bundle 字符串），无任何探测性请求。
