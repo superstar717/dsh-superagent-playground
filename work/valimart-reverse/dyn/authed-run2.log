@@ -1,0 +1,20 @@
+(node:99429) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== 登录态判定 ==
+{"url": "https://ai.valimart.net/index", "logged_in_cookie": false, "cookie_keys": ["uuid", "cna", "_ga", "qimo_seosource_0", "qimo_seokeywords_0", "uuid_6acfe720-46e1-11ee-a0c4-2bc6a0de2316", "aigcuuid", "_clck", "qimo_seosource_6acfe720-46e1-11ee-a0c4-2bc6a0de2316", "qimo_seokeywords_6acfe720-46e1-11ee-a0c4-2bc6a0de2316", "qimo_xstKeywords_6acfe720-46e1-11ee-a0c4-2bc6a0de2316", "href", "accessId", "_ga_C2RFYK243Q", "_ga_ZJ8ZSCWQ7J", "pageViewNum", "_clsk"], "ls_keys": ["__ETAG__CNA__ID__", "im
+== valimart XHR（含鉴权头标记）==
+[204] POST analytics.google.com/g/collect?v=2&tid=G-C2RFYK243Q&gtm=45je6ca0h2v9248867540za208zd9248867540xf1&_p=1 auth=
+[204] POST analytics.google.com/g/collect?v=2&tid=G-ZJ8ZSCWQ7J&gtm=45je6ca0h2v9248867540za208zd9248867540xf1&_p=1 auth=
+[200] GET dev2.valimart.net/api/trend/list?site=1&current=1&has_count=1&size=8&topic=0 auth=
+[200] GET dev2.valimart.net/api/ai_image/main/link_us?site=1 auth=
+[200] GET dev2.valimart.net/api/ai_image/main/first_page_produce?site=1&current=1&size=50&has_count=1&category_k auth=
+[200] GET dev2.valimart.net/api/pc/advert/list?site=1&advert_position_id=8&size=5&current=1 auth=
+[200] POST dev2.valimart.net/api/record/point auth=
+[200] GET dev2.valimart.net/api/get_reward_notice?site=1&size=200 auth=
+[200] GET dev2.valimart.net/api/index/get_sys_config?site=1&key[]=index_color_config auth=
+[200] GET dev2.valimart.net/api/ai_image/config/base_config?site=1 auth=
+[204] POST analytics.google.com/g/collect?v=2&tid=G-C2RFYK243Q&gtm=45je6ca0h2v9248867540za200zd9248867540xf1&_p=1 auth=
+[204] POST analytics.google.com/g/collect?v=2&tid=G-ZJ8ZSCWQ7J&gtm=45je6ca0h2v9248867540za200zd9248867540xf1&_p=1 auth=
+[200] GET dev2.valimart.net/api/ai_image/config/get_default_config?site=1&type=pictograph_try auth=
+[200] POST dev2.valimart.net/api/record/point auth=
+exit=0

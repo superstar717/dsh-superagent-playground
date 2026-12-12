@@ -1,0 +1,140 @@
+evidence_id: ev_334010114851b8c4e65c88583c6667ec3b925b8fe1f11727322cdc94686d3c4a
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 9b91fa682169db3128bec1e735cf195716e57c94b8fb22175e32dc315538d228
+    selection: null
+    format: javascript-bundle
+    architecture: null
+  name: index.bf70759d.js
+  local_path: /Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+provider:
+  id: rea-release-exposure
+  name: REA release exposure audit
+  version: "1"
+analysis_profile: null
+predicate_type: rea.analysis
+operation: audit_release_exposure
+parameters:
+  path: /Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+  max_file_bytes: 268435456
+raw_result: null
+normalized_result:
+  target:
+    selected_path: /Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+    kind: file
+    format: javascript-bundle
+    sha256: 9b91fa682169db3128bec1e735cf195716e57c94b8fb22175e32dc315538d228
+  checks[6]:
+    - id: javascript.source_map_sources
+      status: not_observed
+      severity: null
+      confidence: observed
+      observation:
+        counts:
+          embedded: 0
+          without_sources: 0
+          unparsed: 0
+          skipped: 0
+        samples: []
+      locations[1]{kind,path}:
+        artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+      remediation: Ship the release without sourcesContent. Remove the source maps or omit sourcesContent from maps that ship.
+      next_probe: null
+    - id: javascript.source_maps
+      status: not_observed
+      severity: null
+      confidence: observed
+      observation:
+        counts:
+          embedded: 0
+          without_sources: 0
+          unparsed: 0
+          skipped: 0
+        samples: []
+      locations[1]{kind,path}:
+        artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+      remediation: Do not ship source maps beside the release.
+      next_probe: null
+    - id: packaging.extractable_payload
+      status: not_observed
+      severity: null
+      confidence: observed
+      observation:
+        counts:
+          readable_members: 0
+          unreadable_members: 0
+          formats: 0
+        samples: []
+      locations[1]{kind,path}:
+        artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+      remediation: Readable members are part of this package format. Treat packaged sources as public. This check does not rewrite the artifact.
+      next_probe: inspect_artifact
+    - id: native.debug_companions
+      status: not_observed
+      severity: null
+      confidence: observed
+      observation:
+        counts:
+          companions: 0
+          skipped: 0
+        samples: []
+      locations[1]{kind,path}:
+        artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+      remediation: "Do not ship .pdb, .dSYM, .debug, or linker map files beside the release."
+      next_probe: null
+    - id: text.credential_markers
+      status: not_observed
+      severity: null
+      confidence: observed
+      observation:
+        counts:
+          scanned_members: 1
+          skipped_members: 0
+          omitted_hits: 0
+        samples: []
+      locations[1]{kind,path}:
+        artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+      remediation: Remove the provider-prefixed credential from the shipped text and rotate it if it is real. This check reports the rule id and location only.
+      next_probe: null
+    - id: android.manifest
+      status: not_assessed
+      severity: null
+      confidence: inferred
+      observation:
+        counts:
+          assessed: 0
+        samples: []
+      locations[1]{kind,path}:
+        artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+      remediation: "This audit does not read Android manifests. Use inspect_android_package, which needs JADX."
+      next_probe: inspect_android_package
+  summary:
+    by_status:
+      exposed: 0
+      not_observed: 5
+      unknown: 0
+      not_assessed: 1
+    by_severity:
+      high: 0
+      medium: 0
+      low: 0
+      info: 0
+    highest_exposed_severity: null
+    no_exposure_observed_in_assessed_checks: true
+  coverage:
+    allowances[8]: Selected file reads stop at max_file_bytes (268435456 bytes by default).,Text member scans read at most 262144 bytes each and 4194304 bytes in total.,HTML script targets keep at most 1048576 bytes of resolved paths. Later targets stay unassessed.,Local source map targets keep at most 1048576 bytes of resolved paths. Later targets stay unassessed.,Source map scans read at most 32 maps and 1048576 bytes each. sourcesContent text is counted and then dropped.,"Other files and package members are identified from their first 4096 bytes, and those without a NUL byte in that prefix are scanned as text. Up to 64 packaged PE images are read for debug records, 262144 bytes each.","Packaged ELF, Mach-O, and PE images are read in full and copied to a temporary file to probe for an embedded package. They share one max_file_bytes allowance, and an image that does not fit is not probed.","Go, Rust, and Electron fuse readers run on at most 4 native images."
+    inapplicable_checks[9]: electron.run_as_node,electron.asar_integrity,electron.only_load_from_asar,electron.node_cli_inspect,native.pdb_path,go.build_paths,rust.dependency_metadata,native.hardening,macho.hardened_runtime
+    omitted: []
+  limitations[2]: This report states what static analysis of the selected artifact recovered. It does not establish that the application is secure.,Inventory covers root bytes only; child container entries were not examined.
+confidence: observed
+authority: shipped-artifact
+environment: null
+limitations[2]: This report states what static analysis of the selected artifact recovered. It does not establish that the application is secure.,Inventory covers root bytes only; child container entries were not examined.
+relationship_coverage: null
+locations[1]{kind,path}:
+  artifact-path,/Users/huweixing/src/valimart-reverse-d78316dde5ea/work/valimart-reverse/recon/index.bf70759d.js
+evidence_links: []
+caller_input_path: recon/index.bf70759d.js
+exit=0
