@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "url": "https://analytics.google.com/g/collect?v=2&tid=G-C2RFYK243Q&gtm=45je6ca0h2v9248867540za208zd9248867540xf1&_p=1797099289434&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&cid=1774884608.1797099231&frm=0&pscdl=noapi&rcb=18&sr=1680x1050&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.58%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.58&uam=&uamb=0&uap=macOS&uapv=13.7.8&uaw=0&ul=zh-cn&gaf=2&_s=1&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737~124932870&sid=1797099230&sct=1&seg=1&dl=https%3A%2F%2Fai.valimart.net%2Findex&dt=VALI%20AI%20%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%EF%BD%9C%E5%9C%A8%E7%BA%BF%E9%9E%8B%E5%B1%A5%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%20AI%20%E8%AE%BE%E8%AE%A1%E8%BD%AF%E4%BB%B6%E5%B7%A5%E5%85%B7&en=page_view&_ee=1&tfd=2030",
+   "status": 204,
+   "method": "POST",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://analytics.google.com/g/collect?v=2&tid=G-ZJ8ZSCWQ7J&gtm=45je6ca0h2v9248867540za208zd9248867540xf1&_p=1797099289434&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&cid=1774884608.1797099231&frm=0&pscdl=noapi&rcb=18&sr=1680x1050&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.58%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.58&uam=&uamb=0&uap=macOS&uapv=13.7.8&uaw=0&ul=zh-cn&gaf=2&_s=1&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737~124932870&sid=1797099230&sct=1&seg=1&dl=https%3A%2F%2Fai.valimart.net%2Findex&dt=VALI%20AI%20%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%EF%BD%9C%E5%9C%A8%E7%BA%BF%E9%9E%8B%E5%B1%A5%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%20AI%20%E8%AE%BE%E8%AE%A1%E8%BD%AF%E4%BB%B6%E5%B7%A5%E5%85%B7&en=page_view&_ee=1&tfd=2102",
+   "status": 204,
+   "method": "POST",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/trend/list?site=1&current=1&has_count=1&size=8&topic=0",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/ai_image/main/link_us?site=1",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/ai_image/main/first_page_produce?site=1&current=1&size=50&has_count=1&category_key=&order=desc&orderBy=sequence&free_key=%E7%B2%BE%E9%80%89",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/pc/advert/list?site=1&advert_position_id=8&size=5&current=1",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/record/point",
+   "status": 200,
+   "method": "POST",
+   "auth_header": "",
+   "post_data": "{\"site\":1,\"type\":1,\"channel\":\"aigc-pc\",\"uuid\":\"f80ea7e9-fa83-dc0d-5867-8298ffaa2655\",\"page\":\"首页\",\"page_url\":\"/index\",\"describe\":{\"action\":\"进入首页\",\"query\":{}}}",
+   "resp": "{\"code\":0,\"message\":\"success\"}"
+  },
+  {
+   "url": "https://dev2.valimart.net/api/get_reward_notice?site=1&size=200",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/index/get_sys_config?site=1&key[]=index_color_config",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": "",
+   "resp": "{\"data\":{\"index_color_config\":\"0\"},\"code\":0,\"message\":\"success\"}"
+  },
+  {
+   "url": "https://dev2.valimart.net/api/ai_image/config/base_config?site=1",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": "",
+   "resp": "{\"data\":{\"steps\":20,\"n_iter\":1,\"prefix\":\"\",\"suffix\":\"(((shoes))),best quality,8K high detail,high resolution\",\"style_add\":[{\"id\":0,\"field\":\"lora_model\",\"value\":\"\",\"field_name\":\"\",\"cover_image\":\"\"}],\"base_model\":[{\"url\":\"https:\\/\\/ossimg.valimart.net\\/uploads\\/***\\/Q5CH2DBfmfDQof8ZRctum7xgtDlCdZgrgyjKtezI.png\",\"field\":\"base_model\",\"field_name\":\"\\u73b0\\u5b9e\\u6548\\u679c\"},{\"url\":\"https:\\/\\/ossimg.valimart.net\\/uploads\\/***\\/No81MmysJ1OPwhJAki960SGv4S0sxQ9RlgrYVUxh.png\",\"field\":\"base_model\",\"field_name\":\"\\u7cbe\\u7ec6\\u5316\\u5199\\u5b9e\"},{\"url\":\"https:\\/\\/ossimg.valimart.net\\/uploads\\/***\\/RdPs9svf3Fws8diFHtJVGzaTsUx4WFVEjC9xT9lt.png\",\"field\":\"base_model\",\"field_name\":\"2D\\u98ce\\u683c\"},{\"url\":\"https:\\/\\/ossimg.valimart.net\\/uploads\\/***\\/2d6dd34BDOwdvD74BgZUvc9QHFootgm99m58nYF5.png\",\"field\":\"base_model\",\"field_name\":\"CG\\u865a\\u62df\\u5199\\u5b9e\"},{\"url\":\"https:\\/\\/ossimg.valimart.net\\/uploads"
+  },
+  {
+   "url": "https://analytics.google.com/g/collect?v=2&tid=G-C2RFYK243Q&gtm=45je6ca0h2v9248867540za200zd9248867540xf1&_p=1797099289434&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAGQ&ae=a&cid=1774884608.1797099231&frm=0&pscdl=noapi&rcb=18&sr=1680x1050&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.58%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.58&uam=&uamb=0&uap=macOS&uapv=13.7.8&uaw=0&ul=zh-cn&gaf=2&_s=2&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737~124932870&sid=1797099230&sct=1&seg=1&dl=https%3A%2F%2Fai.valimart.net%2Findex&dt=VALI%20AI%20%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%EF%BD%9C%E5%9C%A8%E7%BA%BF%E9%9E%8B%E5%B1%A5%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%20AI%20%E8%AE%BE%E8%AE%A1%E8%BD%AF%E4%BB%B6%E5%B7%A5%E5%85%B7&en=scroll&epn.percent_scrolled=90&_et=349&tfd=7432",
+   "status": 204,
+   "method": "POST",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://analytics.google.com/g/collect?v=2&tid=G-ZJ8ZSCWQ7J&gtm=45je6ca0h2v9248867540za200zd9248867540xf1&_p=1797099289434&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAGQ&ae=a&cid=1774884608.1797099231&frm=0&pscdl=noapi&rcb=18&sr=1680x1050&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.58%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.58&uam=&uamb=0&uap=macOS&uapv=13.7.8&uaw=0&ul=zh-cn&gaf=2&_s=2&tag_exp=115938465~115938469~120213116~120385422~124706729~124706737~124932870&sid=1797099230&sct=1&seg=1&dl=https%3A%2F%2Fai.valimart.net%2Findex&dt=VALI%20AI%20%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%EF%BD%9C%E5%9C%A8%E7%BA%BF%E9%9E%8B%E5%B1%A5%E8%AE%BE%E8%AE%A1%E5%B9%B3%E5%8F%B0%20AI%20%E8%AE%BE%E8%AE%A1%E8%BD%AF%E4%BB%B6%E5%B7%A5%E5%85%B7&en=scroll&epn.percent_scrolled=90&_et=306&tfd=7470",
+   "status": 204,
+   "method": "POST",
+   "auth_header": "",
+   "post_data": ""
+  },
+  {
+   "url": "https://dev2.valimart.net/api/ai_image/config/get_default_config?site=1&type=pictograph_try",
+   "status": 200,
+   "method": "GET",
+   "auth_header": "",
+   "post_data": "",
+   "resp": "{\"data\":{\"data\":{\"base_image\":\"https:\\/\\/ossimg.valimart.net\\/uploads\\/vali_ai\\/***\\/***.png\",\"pageSetting\":\"{\\\"keyword\\\":\\\"\\u4e00\\u6b3e\\u767d\\u8272\\u548c\\u7d2b\\u8272\\u7684\\u8fd0\\u52a8\\u978b\\uff0c\\u4fa7\\u9762\\u6709\\u4e00\\u4e2a\\u7a81\\u51fa\\u7684\\u201cMOSCHINO\\u201d\\u54c1\\u724c\\u3002\\u8fd9\\u6b3e\\u8fd0\\u52a8\\u978b\\u6709\\u4e00\\u4e2a\\u539a\\u539a\\u7684\\u7d2b\\u8272\\u978b\\u5e95\\u548c\\u4e00\\u4e2a\\u5e26\\u6709\\u7d2b\\u8272\\u53e3\\u97f3\\u7684\\u767d\\u8272\\u978b\\u9762\\u3002\\u54c1\\u724c\\u540d\\u79f0\\u4fa7\\u9762\\u7528\\u7c97\\u4f53\\u7d2b\\u8272\\u5b57\\u6bcd\\u4e66\\u5199\\uff0c\\u978b\\u5e95\\u6709\\u4e00\\u4e2a\\u8f83\\u5c0f\\u7684\\u201cMOSCHINO\\u201d\\u6807\\u5fd7\\u3002\\u8fd9\\u6b3e\\u8fd0\\u52a8\\u978b\\u770b\\u8d77\\u6765\\u662f\\u4e00\\u6b3e\\u5e73\\u5e95\\u8fd0\\u52a8\\u978b\\uff0c\\u978b\\u5e95\\u51f8\\u8d77\\u3002\\\",\\\"category\\\":{\\\"key\\\":\\\"AP0003\\\",\\\"name\\\":\\\"\\u5c0f\\u767d\\u978b\\\",\\\"pic_url\\\":\\\"https:\\/\\/ossimg.valimart.net\\/uploads\\/**"
+  },
+  {
+   "url": "https://dev2.valimart.net/api/record/point",
+   "status": 200,
+   "method": "POST",
+   "auth_header": "",
+   "post_data": "{\"site\":1,\"type\":6,\"channel\":\"aigc-pc\",\"uuid\":\"f80ea7e9-fa83-dc0d-5867-8298ffaa2655\",\"page\":\"首页\",\"page_url\":\"/index\",\"describe\":{\"action\":\"停留首页10s\",\"query\":{}},\"time\":10}",
+   "resp": "{\"code\":0,\"message\":\"success\"}"
+  }
+ ],
+ "state": {
+  "url": "https://ai.valimart.net/index",
+  "logged_in_cookie": false,
+  "cookie_keys": [
+   "uuid",
+   "cna",
+   "_ga",
+   "qimo_seosource_0",
+   "qimo_seokeywords_0",
+   "uuid_6acfe720-46e1-11ee-a0c4-2bc6a0de2316",
+   "aigcuuid",
+   "_clck",
+   "qimo_seosource_6acfe720-46e1-11ee-a0c4-2bc6a0de2316",
+   "qimo_seokeywords_6acfe720-46e1-11ee-a0c4-2bc6a0de2316",
+   "qimo_xstKeywords_6acfe720-46e1-11ee-a0c4-2bc6a0de2316",
+   "href",
+   "accessId",
+   "_ga_C2RFYK243Q",
+   "_ga_ZJ8ZSCWQ7J",
+   "pageViewNum",
+   "_clsk"
+  ],
+  "ls_keys": [
+   "__ETAG__CNA__ID__",
+   "imprint",
+   "wechatCookies"
+  ],
+  "user_area_text": " "
+ }
+}

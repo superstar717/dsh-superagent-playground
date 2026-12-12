@@ -1,0 +1,25 @@
+total_events=516 xhr=23 console=33
+--- xhr/fetch summary ---
+[200] GET https://dev2.pubdata.cn/api/uuid?site=1
+[200] POST https://analytics.ahrefs.com/api/event
+[200] GET https://dev2.valimart.net/api/uuid?site=1
+[200] GET https://dev2.valimart.net/api/ai_image/main/link_us?site=1
+[200] GET https://dev2.valimart.net/api/trend/list?site=1&current=1&has_count=1&size=8&topic=0
+[200] GET https://dev2.valimart.net/api/ai_image/main/first_page_produce?site=1&current=1&size=50&has_count=1&category_key=&order=desc&orderBy=sequence&free_key
+[200] POST https://dev2.valimart.net/api/record/point
+[200] GET https://dev2.valimart.net/api/get_reward_notice?site=1&size=200
+[200] GET https://dev2.valimart.net/api/index/get_sys_config?site=1&key[]=index_color_config
+[200] GET https://dev2.valimart.net/api/ai_image/config/base_config?site=1
+[204] POST https://analytics.google.com/g/collect?v=2&tid=G-ZJ8ZSCWQ7J&gtm=45je6c91h1v9248867540za208zd9248867540xf1&_p=1797098268147&_gaz=1&gcd=13l3l3l3l1l1&npa
+[204] POST https://analytics.google.com/g/collect?v=2&tid=G-C2RFYK243Q&gtm=45je6c91h1v9248867540za208zd9248867540xf1&_p=1797098268147&_gaz=1&gcd=13l3l3l3l1l1&npa
+[200] GET https://dev2.valimart.net/api/pc/advert/list?site=1&advert_position_id=8&size=5&current=1
+[200] GET https://dev2.valimart.net/api/ai_image/config/get_default_config?site=1&type=pictograph_try
+[204] POST https://o.clarity.ms/collect
+[204] POST https://analytics.google.com/g/collect?v=2&tid=G-ZJ8ZSCWQ7J&gtm=45je6c91h1v9248867540za200zd9248867540xf1&_p=1797098268147&gcd=13l3l3l3l1l1&npa=0&dma=
+[204] POST https://analytics.google.com/g/collect?v=2&tid=G-C2RFYK243Q&gtm=45je6c91h1v9248867540za200zd9248867540xf1&_p=1797098268147&gcd=13l3l3l3l1l1&npa=0&dma=
+[204] POST https://o.clarity.ms/collect
+[200] POST https://analytics.ahrefs.com/api/event
+[200] POST https://dev2.valimart.net/api/record/point
+[200] POST https://dev2.valimart.net/api/record/point
+[200] POST https://dev2.valimart.net/api/record/point
+[204] POST https://o.clarity.ms/collect
